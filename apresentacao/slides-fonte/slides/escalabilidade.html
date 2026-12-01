@@ -1,0 +1,20 @@
+<section id="escalabilidade" data-transition="fade">
+<div class="cabeca">
+<p class="eyebrow">ESCALABILIDADE E DESEMPENHO</p>
+<h2>Escalar antes do pico e ajustar durante</h2>
+</div>
+<table class="sobe" style="--i:0">
+<tr><th style="width:24%">Serviço</th><th style="width:13%">Mín. / máx.</th><th style="width:35%">Política dinâmica (target tracking)</th><th style="width:28%">Política agendada</th></tr>
+<tr><td>Acesso</td><td>2 / 20</td><td>1.000 req/min por instância no ALB</td><td>Mínimo 8 às 6h30, 12h30 e 18h30</td></tr>
+<tr><td>Registro</td><td>2 / 12</td><td>Até 500 mensagens na fila por instância</td><td>Igual ao Acesso</td></tr>
+<tr><td>Cadastro, Financeiro, Relatórios</td><td>2 / 6</td><td>CPU média em 50%</td><td>—</td></tr>
+<tr><td>Notificação</td><td>1 / 4</td><td>Até 200 mensagens na fila por instância</td><td>—</td></tr>
+</table>
+<div class="grade4">
+<div class="cartao sobe" style="--i:1"><h3>ALB</h3><p>Tira do rodízio a instância que falha no health check</p></div>
+<div class="cartao sobe" style="--i:2"><h3>Filas SQS</h3><p>Absorvem o pico sem perder passagens</p></div>
+<div class="cartao sobe" style="--i:3"><h3>DynamoDB</h3><p>Sob demanda, acompanha o tráfego</p></div>
+<div class="cartao sobe" style="--i:4"><h3>CloudWatch</h3><p>Alarmes de latência e de fila disparam o escalonamento</p></div>
+</div>
+<aside>Os picos são previsíveis: entradas nos 30 minutos antes de cada turno. Por isso há política agendada, que sobe o mínimo antes do pico, e política dinâmica, que reage ao imprevisto. O mínimo de 2 garante uma instância por zona. O CloudWatch fecha o ciclo: latência acima de 300 ms ou fila envelhecendo acionam o escalonamento. Os números são pontos de partida a calibrar com teste de carga.</aside>
+</section>

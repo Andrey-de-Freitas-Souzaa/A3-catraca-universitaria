@@ -1,0 +1,40 @@
+<section id="seguranca" data-transition="fade">
+<div class="cabeca">
+<p class="eyebrow">SEGURANÇA · CONTROLES</p>
+<h2>Acesso, rede e criptografia</h2>
+</div>
+<div class="grade3">
+<div class="cartao sobe" style="--i:0">
+<p class="tag">CONTROLE DE ACESSO · IAM</p>
+<ul class="lista">
+<li>Um IAM Role por serviço, sem chaves no código</li>
+<li>Menor privilégio: o Acesso só lê e grava Elegibilidade</li>
+<li>Login individual com MFA para pessoas</li>
+<li>Segredos no Secrets Manager</li>
+<li>Certificado próprio por catraca (mTLS)</li>
+</ul>
+</div>
+<div class="cartao sobe" style="--i:1">
+<p class="tag">PROTEÇÃO DA REDE</p>
+<ul class="lista">
+<li>VPC dedicada em 2 Zonas</li>
+<li>Sub-rede pública só com ALB e NAT</li>
+<li>Serviços em sub-redes privadas, sem IP público</li>
+<li>Security groups em cadeia: só o ALB fala com as instâncias</li>
+<li>WAF, Network ACLs e VPC Endpoints</li>
+</ul>
+</div>
+<div class="cartao sobe" style="--i:2">
+<p class="tag">CRIPTOGRAFIA</p>
+<ul class="lista">
+<li><b>Em trânsito:</b> HTTPS com TLS 1.2+ e certificado do ACM</li>
+<li><b>Em repouso:</b> DynamoDB com chave do KMS</li>
+<li>SQS, SNS e S3 com criptografia no servidor (KMS)</li>
+<li>Discos EBS criptografados por padrão</li>
+<li>Auditoria de tudo no CloudTrail</li>
+</ul>
+</div>
+</div>
+<p class="faixa-metas sobe" style="--i:3">Confiabilidade: Multi-AZ · filas com DLQ · gravação idempotente · modo degradado na catraca</p>
+<aside>Os três pontos pedidos no enunciado: controle de acesso aos serviços, proteção lógica da rede e criptografia em trânsito e em repouso. Exemplo de menor privilégio: o serviço de Acesso não tem permissão nenhuma na tabela de Mensalidades. Uma catraca roubada tem o certificado revogado sem afetar as outras.</aside>
+</section>

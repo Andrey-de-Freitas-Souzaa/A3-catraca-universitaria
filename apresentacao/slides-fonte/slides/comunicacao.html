@@ -1,0 +1,29 @@
+<section id="comunicacao" data-transition="fade">
+<div class="cabeca">
+<p class="eyebrow">INTEGRAÇÃO PELA REDE</p>
+<h2>Duas formas de comunicação pela rede</h2>
+</div>
+<div class="grade2">
+<div class="cartao sobe" style="--i:0">
+<h3>Síncrona · HTTP/REST</h3>
+<ul class="lista">
+<li>Usada quando alguém espera a resposta</li>
+<li>Catraca → ALB → Acesso; secretaria → Cadastro</li>
+<li>O ALB roteia por caminho: /acessos, /alunos</li>
+</ul>
+</div>
+<div class="cartao sobe" style="--i:1">
+<h3>Assíncrona · SNS → SQS</h3>
+<ul class="lista">
+<li>Usada quando o resultado pode vir depois</li>
+<li>Quem publica não conhece quem consome</li>
+<li>A fila guarda as mensagens se o consumidor cair</li>
+</ul>
+</div>
+</div>
+<div class="cartao destaque sobe" style="--i:2">
+<p class="tag">DECISÃO-CHAVE</p>
+<p class="lead" style="color:#14213D">O Acesso não chama o Financeiro a cada passagem. Ele lê uma cópia própria, a tabela Elegibilidade, atualizada por eventos. Ganha velocidade e tolerância a falhas; paga com consistência eventual de alguns segundos.</p>
+</div>
+<aside>Este é o ponto central da disciplina. Se o Acesso chamasse Cadastro e Financeiro em cadeia, a latência somaria e a queda de um derrubaria a catraca. Com a visão materializada, a validação é uma leitura por chave. O preço é a consistência eventual: um pagamento pode levar alguns segundos para liberar o acesso, o que é aceitável aqui.</aside>
+</section>

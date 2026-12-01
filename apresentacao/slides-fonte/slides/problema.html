@@ -1,0 +1,29 @@
+<section id="problema" data-transition="fade">
+<div class="cabeca">
+<p class="eyebrow">CONTEXTO</p>
+<h2>Hoje a catraca não conversa com o financeiro e trava no pico</h2>
+</div>
+<div class="grade2">
+<div class="cartao sobe" style="--i:0">
+<p class="tag">COMO É HOJE</p>
+<ul class="lista">
+<li>Cada campus tem um servidor local, que é um ponto único de falha</li>
+<li>A catraca não sabe se o aluno pagou a mensalidade</li>
+<li>Filas na entrada dos turnos da manhã e da noite</li>
+<li>Nenhum dado consolidado de frequência e ocupação</li>
+</ul>
+</div>
+<div class="cartao destaque sobe" style="--i:1">
+<p class="tag">O QUE O SISTEMA DEVE FAZER</p>
+<ul class="lista">
+<li>Liberar só com matrícula ativa e mensalidade em dia</li>
+<li>Registrar cada entrada e saída (aluno, catraca, horário)</li>
+<li>Mostrar a ocupação de cada prédio em tempo real</li>
+<li>Avisar o aluno quando o acesso for negado</li>
+<li>Escalar sozinho no início de cada turno</li>
+</ul>
+</div>
+</div>
+<p class="faixa-metas sobe" style="--i:2">Metas: resposta em até 300 ms · milhares de passagens por minuto · 2 Zonas de Disponibilidade · cada serviço com seu banco</p>
+<aside>O problema: hoje o acesso é local, sem integração com o financeiro, e não aguenta os picos. A proposta resolve os cinco objetivos da direita. O hardware da catraca e o ERP de cobrança ficam fora do escopo e se integram por HTTP.</aside>
+</section>
